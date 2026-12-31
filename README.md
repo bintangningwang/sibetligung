@@ -4,11 +4,13 @@ Demo pencatatan truk bahan baku di jembatan timbang untuk Sinergi Beton. Statusn
 
 ## Alur
 
-1. **Truk baru datang:** nomor polisi, supplier, bahan, berat di surat jalan, dan foto surat jalan.
+1. **Truk baru datang:** nomor polisi, supplier, bahan, nomor dan berat surat jalan, serta foto surat jalan. Nomor surat jalan yang sudah dipakai ditolak.
 2. **Timbang truk isi:** ketik angka di layar timbangan, foto truk dan layar timbangan.
 3. **Cek isi bak:** bongkar di bak yang ditunjukkan, atau tolak truk.
-4. **Timbang truk kosong:** berat bersih dan selisih langsung dihitung.
+4. **Timbang truk kosong:** berat bersih dan selisih langsung dihitung. Surat jalan belum bisa dicap kalau bak belum kosong.
 5. **Cap surat jalan:** foto surat jalan yang sudah ditandai, lalu selesai.
+
+Salah ketik bisa diperbaiki di tiap langkah, dan tiket bisa dibatalkan dengan alasan. Semua perubahan masuk riwayat.
 
 Layar **Pantauan direktur** menampilkan bahan masuk, selisih per supplier, dan truk yang perlu ditinjau.
 
