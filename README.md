@@ -14,6 +14,12 @@ Salah ketik bisa diperbaiki di tiap langkah, dan tiket bisa dibatalkan dengan al
 
 Layar **Pantauan direktur** menampilkan bahan masuk, selisih per supplier, dan truk yang perlu ditinjau.
 
+## Rekap dan pengosongan data
+
+Di layar Pantauan direktur, **Unduh rekap** menghasilkan ZIP berisi `rekap.xlsx` dan semua foto. Data hanya bisa dikosongkan setelah rekap diunduh, kode di dalam rekap diketik, dan atasan memasukkan PIN. Buat PIN atasan sebelum aplikasi dipakai.
+
+PIN hanya melindungi tombol di aplikasi. Data tetap bisa hilang kalau data browser dihapus.
+
 ## Menjalankan
 
 Seluruh aplikasi ada di `index.html`, tanpa proses build.
