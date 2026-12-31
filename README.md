@@ -1,0 +1,32 @@
+# Timbang bahan masuk
+
+Demo pencatatan truk bahan baku di jembatan timbang untuk Sinergi Beton. Statusnya prototipe untuk bahan diskusi, bukan aplikasi produksi.
+
+## Alur
+
+1. **Truk baru datang:** nomor polisi, supplier, bahan, berat di surat jalan, dan foto surat jalan.
+2. **Timbang truk isi:** ketik angka di layar timbangan, foto truk dan layar timbangan.
+3. **Cek isi bak:** bongkar di bak yang ditunjukkan, atau tolak truk.
+4. **Timbang truk kosong:** berat bersih dan selisih langsung dihitung.
+5. **Cap surat jalan:** foto surat jalan yang sudah ditandai, lalu selesai.
+
+Layar **Pantauan direktur** menampilkan bahan masuk, selisih per supplier, dan truk yang perlu ditinjau.
+
+## Menjalankan
+
+Seluruh aplikasi ada di `index.html`, tanpa proses build.
+
+- **GitHub Pages:** Settings > Pages > Deploy from a branch > `main` dan `/ (root)`.
+- **Di komputer sendiri:** `python3 -m http.server 8000`, lalu buka `http://localhost:8000`.
+
+Kamera hanya berfungsi lewat HTTPS atau `localhost`.
+
+## Batasan saat ini
+
+- Data dan foto tersimpan di browser masing-masing perangkat, belum tersambung antarperangkat.
+- Belum ada login atau pembagian hak akses.
+- Batas selisih 1% dan 5% serta nama bak adalah contoh, bukan ketentuan perusahaan.
+
+## Keamanan data
+
+Repo ini publik. Jangan menyimpan data pegawai, pelanggan, faktur, piutang, foto lapangan, password, atau API key di sini.

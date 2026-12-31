@@ -1,0 +1,9 @@
+# Data dan kredensial tidak boleh masuk repo publik
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+*.pdf
+*.zip
+.env*
+*ogin*.txt
