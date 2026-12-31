@@ -59,6 +59,7 @@ dialog{border:0;border-radius:20px;padding:24px;width:min(860px,calc(100% - 24px
 ol.log{margin:0;padding-left:20px}
 @media(max-width:760px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:50px minmax(0,1fr) minmax(0,1fr);gap:8px}.don{grid-template-columns:minmax(0,1fr)}.don svg{max-width:190px;margin:auto}.row .h{display:none}dialog{padding:16px}}
 </style>
+<p id="pnh" role="alert" hidden style="background:var(--red);color:#fff;padding:14px clamp(16px,3vw,36px);font-weight:700">Catatan terakhir belum tersimpan karena penyimpanan perangkat penuh atau diblokir. Jangan tutup halaman. Panggil atasan untuk mengunduh rekap.</p>
 <main class="wrap" id="app" tabindex="-1" style="outline:0;min-height:70vh"></main>
 <div id="toast" role="status" hidden></div>
 <dialog id="dlg" aria-label="Rincian truk"></dialog>
@@ -81,7 +82,7 @@ const jam=t=>new Date(t).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-di
 const M={Pasir:{b:'Bak 1',c:'#b98d55'},'Split 1-2':{b:'Bak 2',c:'#8b8f91'},'Split 2-3':{b:'Bak 3',c:'#6d7275'},'Semen curah':{b:'Silo 1',c:'#c9cac5',tank:1},'Fly ash':{b:'Silo FA',c:'#a9aaa4',tank:1}};
 const seed=()=>({no:0,t:[],r:{w:1,x:5},v:{p:'list'},d:{},l:[],u:[],nol:[],bl:[]});
 let S;const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.l){s.u=s.u||[];s.nol=s.nol||[];s.bl=s.bl||[];if(s.pin&&!s.u.length)s.u.push({id:'a1',nm:s.pin.o,role:'atasan',salt:s.pin.salt,h:s.pin.h,t:s.pin.t});delete s.pin;s.l.forEach(x=>x.log.forEach(q=>{if(q.length<3)q.push('')}));return s}}catch(e){}return null};
-S=load()||seed();const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+S=load()||seed();const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));$('pnh').hidden=true}catch(e){$('pnh').hidden=false}};
 const SK='timbang-sesi';let ses=null;try{ses=JSON.parse(localStorage.getItem(SK))}catch(e){}
 const setSes=v=>{ses=v;try{v?localStorage.setItem(SK,JSON.stringify(v)):localStorage.removeItem(SK)}catch(e){}},me=()=>{if(!ses||Date.now()-ses.t>432e5)return null;const u=S.u.find(q=>q.id===ses.id);return u&&!u.off?u:null},bos=()=>me()?.role==='atasan',nolOk=()=>S.nol.some(z=>z.u===me()?.id&&z.t>ses.t-288e5);
 let prev=null;const act=(f,msg)=>{prev=JSON.stringify(S);f();S.l.forEach(x=>x.log.forEach(q=>{if(q.length<3)q.push(me()?.nm||'')}));save();draw(1);$('toast').hidden=true;if(msg)toast(msg)};
@@ -221,7 +222,7 @@ const A={camon(){ls(CK,'want');startCam().catch(camErr)},slot(b){if(S.v.p==='for
  det(b){det(get(+b.dataset.id))},kosong(){kosong()},async unduh(b){b.disabled=true;b.textContent='Menyiapkan rekap…';try{await unduh();draw()}catch(e){draw();$('ust').textContent='Rekap belum tersimpan. Coba lagi dan izinkan unduhannya.'}},
  async setup(b){const n=$('s-n').value.trim(),e=namaE(n)||pinE($('s-1').value,$('s-2').value);if(e){$('err').textContent=e;return}b.disabled=true;const u=await setPin({id:'u'+Date.now(),nm:n,role:'atasan'},$('s-1').value);S.u.push(u);setSes({id:u.id,t:Date.now()});save();location.hash='direktur';draw(1)},
  pilih(b){pilih=b.dataset.id;draw();$('m-p').focus()},
- async masuk(b){const u=S.u.find(q=>q.id===pilih);if(b)b.disabled=true;const e=await cekPin(u,$('m-p').value);if(e){$('err').textContent=e;$('m-p').value='';if(b)b.disabled=false;return}pilih='';S.v={p:'list'};setSes({id:u.id,t:Date.now()});save();history.replaceState(null,'',u.role==='atasan'?'#direktur':'#security');draw(1)},
+ async masuk(b){const u=S.u.find(q=>q.id===pilih);if(b)b.disabled=true;const e=await cekPin(u,$('m-p').value);if(e){$('err').textContent=e;$('m-p').value='';if(b)b.disabled=false;return}pilih='';S.v={p:'list'};setSes({id:u.id,t:Date.now()});save();navigator.storage?.persist?.().catch(()=>{});history.replaceState(null,'',u.role==='atasan'?'#direktur':'#security');draw(1)},
  async gpin(b){const e=pinE($('g-1').value,$('g-2').value);if(e){$('err').textContent=e;return}const u=me();if(await hash($('g-1').value,u.salt)===u.h){$('err').textContent='Pakai PIN yang berbeda dari PIN lama.';return}b.disabled=true;await setPin(u,$('g-1').value);delete u.m;save();draw(1)},
  mygpin(){me().m=1;save();draw(1)},reset(b){rst=b.dataset.id;draw();$('u-p').focus()},rstx(){rst='';draw()},
  onoff(b){const u=S.u.find(q=>q.id===b.dataset.id);u.off=u.off?0:1;save();draw()},
@@ -240,7 +241,7 @@ $('app').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&
 $('app').addEventListener('input',e=>{if(/^(f-[kb]|man)$/.test(e.target.id)){const v=num(e.target.id);e.target.value=v?nf(v):''}if(e.target.id==='man'){S.v.man=num('man');save()}if(/^f-/.test(e.target.id)){if(e.target.id==='f-n')S.d.ask=0;keep();save()}});
 $('app').addEventListener('change',e=>{if(e.target.id==='f-n'){const n=S.d.n;if(S.t.some(t=>t.n===n))fill(n)}});
 $('app').addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='man')A.man();if(e.target.id==='m-p')A.masuk()}});$('app').addEventListener('toggle',e=>{if(e.target.matches('.fin')){S.fo=e.target.open;save()}},true);$('app').addEventListener('change',async e=>{if(e.target.id==='mon'){msel=e.target.value;draw()}if(e.target.id==='day'){dsel=e.target.value;draw()}if(e.target.id==='cf'&&e.target.files[0]){if(S.v.p==='form')keep();const u=URL.createObjectURL(e.target.files[0]),i=new Image();i.onload=()=>{snap(i,i.naturalWidth,i.naturalHeight,1);URL.revokeObjectURL(u)};i.onerror=()=>{if($('err'))$('err').textContent='Foto tidak bisa dibaca. Coba foto lain.'};i.src=u}});addEventListener('pagehide',stopCam);
-addEventListener('hashchange',()=>draw(1));addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){const v=S.v,d=S.d;S=JSON.parse(e.newValue);S.v=v;S.d=d;readAll().then(()=>{if(isD()||S.v.p==='list')draw()})}});
+addEventListener('hashchange',()=>draw(1));addEventListener('storage',e=>{if(e.key===SK||e.key===null){try{ses=JSON.parse(localStorage.getItem(SK))}catch(x){ses=null}if(!me()){if($('dlg').open)$('dlg').close();$('dlg').innerHTML='';$('toast').hidden=true}draw(1);return}if(e.key===KEY&&e.newValue){const v=S.v,d=S.d;S=JSON.parse(e.newValue);S.v=v;S.d=d;readAll().then(()=>{if(isD()||S.v.p==='list')draw()})}});
 setInterval(()=>{if($('clock')&&!dsel)$('clock').textContent='Hari ini, '+jam(Date.now())},2e4);
 openDb().then(async d=>{idb=d;await readAll();sweep();draw()});
 }
